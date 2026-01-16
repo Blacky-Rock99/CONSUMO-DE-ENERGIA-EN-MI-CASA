@@ -1,0 +1,166 @@
+/* Reset general */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ===== BODY ===== */
+body {
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    background-color: #deedef;
+    color: #0238a3;
+    line-height: 1.6;
+}
+
+/* ===== HEADER ===== */
+header {
+    background: linear-gradient(135deg, #5ab3f3, #027da6);
+    text-align: center;
+    padding: 40px 18px;
+}
+
+/* ===== TÍTULO ===== */
+h1 {
+    font-size: 34px;
+    color: #ffffff;
+    animation: glow 5s ease-in-out infinite;
+}
+
+h1:hover {
+    animation: glow 1.5s infinite;
+    cursor: pointer;
+}
+
+/* ===== UBICACIÓN ===== */
+.location {
+    font-size: 20px;
+    color: #620295;
+    opacity: 0.9;
+}
+
+/* ===== CARDS ===== */
+.card {
+    background-color: #f7f7f9;
+    margin: 20px auto;
+    padding: 22px;
+    max-width: 900px;
+    border-radius: 14px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+    transition: transform 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+}
+
+/* ===== ACORDEÓN (DETAILS / SUMMARY) ===== */
+details summary {
+    font-size: 22px;
+    font-weight: 600;
+    color: #027da6;
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* Quitar flecha por defecto */
+details summary::-webkit-details-marker {
+    display: none;
+}
+
+/* Ícono personalizado */
+details summary::after {
+    content: "➕";
+    font-size: 18px;
+    color: #620295;
+    transition: transform 0.3s ease;
+}
+
+details[open] summary::after {
+    content: "➖";
+}
+
+/* Contenido desplegado */
+details p,
+details ul {
+    margin-top: 14px;
+    animation: fadeIn 0.4s ease-in-out;
+}
+
+/* ===== LISTAS ===== */
+ul {
+    padding-left: 22px;
+}
+
+li {
+    margin-bottom: 6px;
+}
+
+/* ===== WIDGET ===== */
+.widget iframe {
+    width: 100%;
+    height: 250px;
+    border-radius: 12px;
+    margin-top: 15px;
+    border: none;
+}
+
+/* ===== FOOTER ===== */
+footer {
+    background-color: #020617;
+    color: #cfd5de;
+    text-align: center;
+    padding: 16px;
+    font-size: 13px;
+}
+
+/* ===== ANIMACIONES ===== */
+@keyframes glow {
+    0% {
+        color: #ffffff;
+        text-shadow: 0 0 5px #5ab3f3;
+    }
+    50% {
+        color: #620295;
+        text-shadow: 0 0 15px #620295;
+    }
+    100% {
+        color: #ffffff;
+        text-shadow: 0 0 5px #5ab3f3;
+    }
+}
+
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===== RESPONSIVE (CELULAR) ===== */
+@media (max-width: 600px) {
+    h1 {
+        font-size: 26px;
+    }
+
+    .location {
+        font-size: 16px;
+    }
+
+    .card {
+        margin: 15px;
+        padding: 18px;
+    }
+
+    details summary {
+        font-size: 18px;
+    }
+}
